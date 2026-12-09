@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- Matches the app's own dark/light background (lib/Themes/
+       app_colors.dart darkBgBase/lightBgBase) - without this, any area
+       the Flutter canvas hasn't painted yet (safe-area insets around a
+       phone's notch/home-indicator, the PWA splash screen, a brief flash
+       before first paint) falls back to the browser default of plain
+       white, showing as white bezels around the app.
+
+       Defaults to the OS/browser's prefers-color-scheme (matching
+       ThemeMode.system, the app's own default); the inline script below
+       then corrects this to whatever lib/Themes/theme_controller.dart's
+       explicit in-app toggle last saved (it persists to shared_preferences,
+       which on web is this same page's localStorage), since that can
+       disagree with the OS setting. -->
+  <meta name="theme-color" id="themeColorMeta" content="#0c0e17">
+  <style>
+    html, body {
+      background-color: #0c0e17;
+    }
+    @media (prefers-color-scheme: light) {
+      html, body {
+        background-color: #F7F8FA;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      try {
+        var DARK = '#0c0e17';
+        var LIGHT = '#F7F8FA';
+
+        // theme_controller.dart stores "light"/"dark"/"system" under the
+        // key "app_theme_mode"; shared_preferences_web prefixes keys with
+        // "flutter." and JSON-encodes the value (so a plain string comes
+        // back quoted, e.g. '"dark"').
+        var raw = window.localStorage.getItem('flutter.app_theme_mode');
+        var stored = raw ? JSON.parse(raw) : null;
+
+        var isLight = stored === 'light'
+            ? true
+            : stored === 'dark'
+                ? false
+                : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+
+        var bg = isLight ? LIGHT : DARK;
+
+        var applyBg = function () {
+          document.documentElement.style.backgroundColor = bg;
+          if (document.body) document.body.style.backgroundColor = bg;
+        };
+
+        applyBg();
+        document.addEventListener('DOMContentLoaded', applyBg);
+
+        var meta = document.getElementById('themeColorMeta');
+        if (meta) meta.setAttribute('content', bg);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="restaurant_management">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>restaurant_management</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <!--
+    iOS "Add to Home Screen" PWAs are frequently frozen/suspended by WebKit
+    instead of actually terminated, so reopening the icon can resume a
+    stale frozen page without ever making a network request - no
+    Cache-Control header can reach that case since no request happens.
+    This checks deploy_version.txt (written fresh by scripts/build_web.sh
+    on every build, see pwa_IOS_Deployment.md) on 'pageshow' - the one
+    event WebKit fires both for a real load AND for resuming a frozen
+    page - and forces a real reload via a cache-busted URL on a mismatch.
+    Must run before flutter_bootstrap.js loads the app itself.
+  -->
+  <script>
+    (function () {
+      var LAST_SEEN_VERSION_KEY = '__lastSeenDeployVersionJson__';
+
+      function checkForNewDeployment() {
+        fetch('deploy_version.txt', { cache: 'no-store' })
+          .then(function (response) { return response.text(); })
+          .then(function (body) {
+            var lastSeen = sessionStorage.getItem(LAST_SEEN_VERSION_KEY);
+            if (lastSeen === null) {
+              sessionStorage.setItem(LAST_SEEN_VERSION_KEY, body);
+              return;
+            }
+            if (lastSeen !== body) {
+              var url = new URL(window.location.href);
+              url.searchParams.set('_cb', Date.now().toString());
+              window.location.replace(url.toString());
+            }
+          })
+          .catch(function () {});
+      }
+
+      window.addEventListener('pageshow', checkForNewDeployment);
+      checkForNewDeployment();
+    })();
+  </script>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

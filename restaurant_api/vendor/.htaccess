@@ -1,0 +1,5 @@
+# Third-party PHP libraries (dompdf etc.). Nothing here should be reachable
+# over the web - it was only loaded server-side via vendor/autoload.php. This
+# stops files like vendor/composer/installed.json (which discloses exact
+# dependency versions) from being downloaded. (fix L2 / RMS-022)
+Require all denied

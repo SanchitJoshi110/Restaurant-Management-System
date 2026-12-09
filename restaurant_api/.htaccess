@@ -1,0 +1,19 @@
+# Block direct access to sensitive files
+<FilesMatch "^(config\.local\.php|php_errors\.log|error_log|composer\.json|composer\.lock|\.trusted_time_cache\.json)$">
+    Require all denied
+</FilesMatch>
+
+# Block the migration SQL files from being downloaded
+<FilesMatch "\.sql$">
+    Require all denied
+</FilesMatch>
+
+# Block the one-off migration/verification runner scripts from the web (fix
+# L3 / RMS-023). They've served their purpose; the files stay on disk for
+# reference but can no longer be invoked over HTTP.
+<FilesMatch "^(run_.*|verify_.*)\.php$">
+    Require all denied
+</FilesMatch>
+
+# Prevent directory browsing (so no one can list uploads/, vendor/, etc.)
+Options -Indexes

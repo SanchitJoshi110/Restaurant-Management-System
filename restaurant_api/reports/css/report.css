@@ -1,0 +1,604 @@
+:root{
+
+    --primary:#1f2937;
+
+    --border:var(--border);
+
+    --light:#f5f5f5;
+
+    --font:var(--font),var(--font),var(--font);
+
+}
+
+.report-title{
+	font-size:var(--inv-title-font-size);
+	color:var(--inv-title-color);
+	font-weight:var(--inv-title-font-weight);
+}	
+
+.items-container{
+
+    vertical-align:top;
+
+}
+
+.amount-column{
+
+    width:60%;
+
+    border:1px solid var(--border);
+
+    vertical-align:top;
+
+}
+
+.total-column{
+
+    width:40%;
+
+    border:1px solid var(--border);
+
+    border-left:none;
+
+    vertical-align:top;
+
+}
+
+.amount-word-box{
+
+    height:180px;
+
+}
+
+.amount-title{
+
+    padding:10px;
+
+    font-weight:bold;
+
+    border-bottom:1px solid var(--border);
+
+    background:var(--light);
+
+}
+
+.amount-body{
+
+    padding:15px;
+
+    line-height:28px;
+
+}
+
+.invoice-info{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.invoice-info td{
+    border:1px solid var(--border);
+    padding:6px;
+    font-size:14px;
+}
+
+.invoice-info td:first-child{
+    font-weight:bold;
+    width:40%;
+}
+
+.customer-table td{
+
+    border:1px solid var(--border);
+
+    padding:8px;
+
+    font-size:14px;
+
+}
+
+.customer-table td:first-child{
+
+    width:35%;
+
+    font-weight:bold;
+
+}
+
+.items-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    table-layout:fixed;
+
+}
+
+.items-table thead th{
+
+    background:var(--light);
+
+    border:1px solid var(--border);
+
+    padding:8px;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+}
+
+.items-table tbody td{
+
+    border:1px solid var(--border);
+
+    padding:7px;
+
+    font-size:13px;
+
+}
+
+.items-table tbody{
+
+    height:auto !important;
+
+}
+
+.text-center{
+
+    text-align:center;
+
+}
+
+.text-right{
+
+    text-align:right;
+
+}
+
+
+
+.items-table th{
+
+    background:var(--light);
+
+    border:1px solid var(--border);
+
+    padding:10px;
+
+    font-size:14px;
+
+    text-align:center;
+
+}
+
+.items-table td{
+
+    border:1px solid var(--border);
+
+    padding:8px;
+
+    font-size:14px;
+
+    vertical-align:top;
+
+}
+
+.items-table .center{
+
+    text-align:center;
+
+}
+
+.items-table .right{
+
+    text-align:right;
+
+}
+
+.blank-row td{
+
+    height:34px;
+
+}
+
+.box-title{
+
+    background:var(--light);
+
+    border-bottom:1px solid var(--border);
+
+    padding:8px;
+
+    font-weight:bold;
+
+}
+
+.amount-content{
+
+    padding:15px;
+
+    line-height:28px;
+
+    font-size:15px;
+
+}
+
+.amount-box{
+
+    height:180px;
+
+}
+
+.box-heading{
+
+    background:var(--light);
+
+    border-bottom:1px solid var(--border);
+
+    padding:8px;
+
+    font-weight:bold;
+
+}
+
+.totals-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.totals-table td{
+
+    border-bottom:1px solid var(--border);
+
+    padding:8px;
+
+    font-size:14px;
+
+}
+
+.totals-table td:first-child{
+
+    font-weight:bold;
+
+}
+
+.grand-total td{
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    background:var(--light);
+
+}
+
+.footer{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:20px;
+
+    border-top:1px solid var(--border);
+
+}
+
+.footer-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:20px;
+
+}
+
+.footer-table td{
+
+    border:1px solid var(--border);
+
+    vertical-align:top;
+
+    padding:15px;
+
+}
+
+.footer-left{
+
+    width:70%;
+
+}
+
+.footer-right{
+
+    width:30%;
+
+	text-align:center;
+	
+	vertical-align:bottom;
+}
+
+.footer-text{
+
+    margin-top:10px;
+
+    line-height:24px;
+
+    font-size:13px;
+
+}
+
+.signature{
+
+    margin-top:70px;
+
+    border-top:1px solid var(--border);
+
+    padding-top:8px;
+
+    font-weight:bold;
+
+}
+
+.signature-box{
+
+    width:180px;
+
+    border-top:1px solid var(--border);
+
+    padding-top:8px;
+
+    text-align:center;
+
+    font-size:14px;
+
+}
+
+@page{
+
+    size:A4 portrait;
+
+    margin:10mm;
+
+}
+
+@media print{
+
+    body{
+
+        background:#fff;
+
+        margin:0;
+
+        padding:0;
+
+    }
+
+    .invoice{
+
+        width:auto;
+
+        min-height:auto;
+
+        margin:0;
+
+        padding:0;
+
+        border:none;
+
+        box-shadow:none;
+
+    }
+	
+
+    a{
+
+        text-decoration:none;
+
+        color:var(--border);
+
+    }
+	
+	
+    .amount-column,
+    .total-column,
+    .footer-table {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+
+
+.items-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    table-layout:fixed;
+
+}
+
+.items-table tbody tr{
+
+    height:25px;
+
+}
+
+.header-table{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-bottom:18px;
+
+border:1px solid var(--border);
+
+}
+
+.header-table td{
+
+vertical-align:top;
+
+padding:15px;
+
+}
+
+.restaurant-column{
+
+width:60%;
+
+}
+
+.invoice-column{
+
+width:40%;
+
+border-left:1px solid var(--border);
+
+}
+
+.restaurant-title{
+
+background:var(--primary);
+
+color:white;
+
+text-align:center;
+
+font-size:30px;
+
+font-weight:bold;
+
+padding:12px;
+
+margin:-15px -15px 15px -15px;
+
+}
+
+.restaurant-name{
+
+font-size:var(--heading-font-size);
+
+font-weight:var(--header-font-weight);
+
+color: var(--heading-color);
+
+margin-bottom:12px;
+
+}
+
+.restaurant-details div{
+
+margin-bottom:8px;
+
+font-size:15px;
+
+}
+
+.restaurant-address{
+	font-size:var(--header-font-size);
+	color:var(--header-color);
+}	
+
+.restaurant-info{
+	font-size:var(--header-font-size);
+	color:var(--header-color);	
+}	
+
+.restaurant-logo{
+	width:var(--logo-width);
+	height:var(--logo-height);
+}
+
+.customer-layout{
+
+width:100%;
+
+border-collapse:collapse;
+
+margin-bottom:20px;
+
+border:1px solid var(--border);
+
+}
+
+.customer-layout td{
+
+vertical-align:top;
+
+}
+
+.customer-left{
+
+width:50%;
+
+border-right:1px solid var(--border);
+
+}
+
+.customer-right{
+
+width:50%;
+
+}
+
+.section-header{
+
+background:var(--light);
+
+border-bottom:1px solid var(--border);
+
+padding:10px;
+
+font-weight:bold;
+
+font-size:15px;
+
+}
+
+.detail-table{
+
+width:100%;
+
+border-collapse:collapse;
+
+}
+
+.detail-table td{
+
+padding:8px 10px;
+
+border-bottom:1px solid #ddd;
+
+font-size:14px;
+
+}
+
+.detail-table td:first-child{
+
+width:35%;
+
+font-weight:bold;
+
+}
+
+.amount-layout{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    table-layout:fixed;
+	
+}
+
+.amount-section{
+    margin-top:0;
+}

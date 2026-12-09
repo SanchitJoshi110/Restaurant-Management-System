@@ -1,0 +1,11 @@
+# See pwa_IOS_Deployment.md - these are the entry files whose freshness
+# determines "did my new deployment load" for an iOS Add-to-Home-Screen
+# PWA. Everything else (fonts, images, canvaskit, hashed assets) is left
+# to cache normally.
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html|flutter_bootstrap\.js|main\.dart\.js|version\.json|manifest\.json|deploy_version\.txt)$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+  </FilesMatch>
+</IfModule>

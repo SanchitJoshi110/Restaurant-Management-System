@@ -1,0 +1,22 @@
+# This folder holds ONLY user-uploaded menu images. Nothing here must ever
+# be executed as code. Fix C3 / RMS-003: a file uploaded here (even if a
+# .php slipped through) is served as a plain download, never run.
+
+# Turn the PHP engine off for this directory (mod_php).
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+# Belt-and-braces: never hand these extensions to any script handler, and
+# refuse to serve them at all.
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .phar .cgi .pl .py
+RemoveType .php .phtml .php3 .php4 .php5 .php7 .phar
+
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|phar|pht|cgi|pl|py|asp|aspx|sh|htaccess)$">
+    Require all denied
+</FilesMatch>
+
+Options -ExecCGI -Indexes

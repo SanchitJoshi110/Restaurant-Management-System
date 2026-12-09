@@ -1,0 +1,401 @@
+/*--------------------------------------------------
+    Page
+--------------------------------------------------*/
+
+@page{
+    margin:2mm 3mm;
+}
+
+body{
+
+    width:100%;
+    margin:0;
+    padding:0;
+
+    font-family:"DejaVu Sans", Helvetica, Arial, sans-serif;
+    font-size:10px;
+    line-height:1.35;
+
+    color:#000;
+
+}
+
+*{
+    box-sizing:border-box;
+}
+
+.thermal-container{
+
+    width:100%;
+
+}
+
+
+/*--------------------------------------------------
+    Common Tables
+--------------------------------------------------*/
+
+.receipt-table{
+
+    width:100%;
+    table-layout:fixed;
+    border-collapse:collapse;
+
+}
+
+.receipt-table td,
+.receipt-table th{
+
+    padding:2px;
+    vertical-align:top;
+    overflow-wrap:break-word;
+    word-wrap:break-word;
+
+}
+
+
+/*--------------------------------------------------
+    Alignment Helpers
+--------------------------------------------------*/
+
+.left{
+
+    text-align:left;
+
+}
+
+.center{
+
+    text-align:center;
+
+}
+
+.right{
+
+    text-align:right;
+
+}
+
+.nowrap{
+
+    white-space:nowrap;
+
+}
+
+
+/*--------------------------------------------------
+    GST / Mobile Row
+--------------------------------------------------*/
+
+.gst-mobile-table{
+
+    margin-bottom:3px;
+
+}
+
+.gst-mobile-table td{
+
+    font-size:8.5px;
+    padding:1px 0;
+
+}
+
+.gst-mobile-table td:first-child{
+
+    width:56%;
+
+}
+
+.gst-mobile-table td:last-child{
+
+    width:44%;
+
+}
+
+
+/*--------------------------------------------------
+    Restaurant
+--------------------------------------------------*/
+
+.restaurant-table{
+
+    margin-bottom:1px;
+
+}
+
+.restaurant-name{
+
+    font-family:"DejaVu Serif", "Times New Roman", Times, serif;
+    font-size:15px;
+    font-weight:bold;
+    text-transform:uppercase;
+    letter-spacing:0.3px;
+    padding-bottom:2px;
+
+}
+
+.address-line{
+
+    font-size:9px;
+    color:#222;
+    padding-bottom:1px;
+    line-height:1.3;
+
+}
+
+
+/*--------------------------------------------------
+    Invoice Title
+--------------------------------------------------*/
+
+.invoice-title-table{
+
+    margin-top:2px;
+    margin-bottom:1px;
+
+}
+
+.sac-code{
+
+    font-size:9px;
+    padding-bottom:1px;
+
+}
+
+.invoice-title{
+
+    font-size:11px;
+    font-weight:bold;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+
+}
+
+
+/*--------------------------------------------------
+    Separator
+--------------------------------------------------*/
+
+.separator{
+
+    border-top:1px dashed #000;
+    margin:5px 0;
+
+}
+
+
+/*--------------------------------------------------
+    Bill Information
+--------------------------------------------------*/
+
+.info-table td{
+
+    font-size:9.5px;
+    padding:1.5px 0;
+
+}
+
+.info-table td:first-child{
+
+    width:62%;
+
+}
+
+.info-table td:last-child{
+
+    width:38%;
+    white-space:nowrap;
+
+}
+
+
+/*--------------------------------------------------
+    Items
+--------------------------------------------------*/
+
+.items-table{
+
+    margin-top:3px;
+
+}
+
+.items-table thead th{
+
+    border-bottom:1px dashed #000;
+    border-top:1px dashed #000;
+
+    padding:4px 2px;
+
+    font-size:9px;
+    font-weight:bold;
+    letter-spacing:0.3px;
+
+}
+
+.items-table tbody td{
+
+    padding:4px 2px;
+    font-size:9.5px;
+
+}
+
+.item-column{
+
+    width:44%;
+
+}
+
+.qty-column{
+
+    width:12%;
+
+}
+
+.rate-column{
+
+    width:20%;
+
+}
+
+.amount-column{
+
+    width:24%;
+
+}
+
+.item-name{
+
+    word-break:break-word;
+    line-height:1.3;
+
+}
+
+.portion{
+
+    font-size:8.5px;
+    font-style:italic;
+    color:#555;
+
+}
+
+.amount{
+
+    font-weight:bold;
+
+}
+
+
+/*--------------------------------------------------
+    Totals
+--------------------------------------------------*/
+
+.totals-table{
+
+    margin-top:5px;
+
+}
+
+.totals-table td{
+
+    padding:2px;
+    font-size:9.5px;
+
+}
+
+.totals-table td:first-child{
+
+    width:66%;
+
+}
+
+.totals-table td:last-child{
+
+    width:34%;
+    white-space:nowrap;
+
+}
+
+.grand-total td{
+
+    border-top:1px solid #000;
+    border-bottom:1px solid #000;
+
+    font-size:12px;
+    font-weight:bold;
+
+    padding-top:5px;
+    padding-bottom:5px;
+
+}
+
+
+/*--------------------------------------------------
+    Amount In Words
+--------------------------------------------------*/
+
+.amount-table{
+
+    margin-top:6px;
+
+}
+
+.amount-table td{
+
+    font-size:9.5px;
+    line-height:1.35;
+    padding-top:2px;
+    padding-bottom:2px;
+
+}
+
+
+/*--------------------------------------------------
+    QR
+--------------------------------------------------*/
+
+.qr-table{
+
+    margin-top:8px;
+
+}
+
+.qr-table img{
+
+    width:90px;
+    height:90px;
+
+}
+
+
+/*--------------------------------------------------
+    Footer
+--------------------------------------------------*/
+
+.footer-table{
+
+    margin-top:6px;
+
+}
+
+.footer-table td{
+
+    padding-top:1.5px;
+    padding-bottom:1.5px;
+
+}
+
+.footer-thanks{
+
+    font-size:11px;
+    font-weight:bold;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+
+}
+
+.footer-credit{
+
+    font-size:8.5px;
+    color:#444;
+
+}
